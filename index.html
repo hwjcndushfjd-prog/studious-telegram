@@ -1,1 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Chin9iti Bot</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#101827;color:white;font-family:Arial}
+header{text-align:center;padding:15px}
+h1{color:#38bdf8}
+p{color:#cbd5e1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+button{border:0;border-radius:16px;padding:20px 8px;color:white;font-size:16px;font-weight:bold;cursor:pointer;min-height:95px}
+button span{display:block;font-size:27px;margin-bottom:9px}
+.blue{background:#2563eb}.green{background:#059669}
+.red{background:#dc2626}.purple{background:#7c3aed}
+.orange{background:#ea580c}.cyan{background:#0891b2}
+#section{display:none;text-align:center;padding:20px}
+#section h2{color:#38bdf8}
+.back{background:#334155;width:100%;margin-top:20px;min-height:55px}
+footer{text-align:center;color:#64748b;margin-top:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>𝐂𝐡𝐢𝐧𝟗𝐢𝐭𝐢 𝐁𝐨𝐭</h1>
+<p>لوحة التحكم الرئيسية</p>
+</header>
 
+<main id="home" class="grid">
+<button class="blue" onclick="openSection('الإعدادات','⚙️')"><span>⚙️</span>الإعدادات</button>
+<button class="green" onclick="openSection('الإدارة','👑')"><span>👑</span>الإدارة</button>
+<button class="red" onclick="openSection('الحماية','🛡️')"><span>🛡️</span>الحماية</button>
+<button class="purple" onclick="openSection('المساعد الذكي','🤖')"><span>🤖</span>المساعد الذكي</button>
+<button class="orange" onclick="openSection('الألعاب','🎮')"><span>🎮</span>الألعاب</button>
+<button class="cyan" onclick="openSection('الإحصائيات','📊')"><span>📊</span>الإحصائيات</button>
+<button class="blue" onclick="openSection('الترحيب','👋')"><span>👋</span>الترحيب</button>
+<button class="green" onclick="openSection('الردود المحفوظة','💬')"><span>💬</span>الردود المحفوظة</button>
+<button class="red" onclick="openSection('الإنذارات','⚠️')"><span>⚠️</span>الإنذارات</button>
+<button class="purple" onclick="openSection('المراجعة','📋')"><span>📋</span>المراجعة</button>
+</main>
+
+<section id="section">
+<h2 id="sectionTitle"></h2>
+<p>تم فتح القسم بنجاح.</p>
+<p>سيتم ربط وظائف هذا القسم بالبوت في المرحلة التالية.</p>
+<button class="back" onclick="goHome()">⬅️ العودة إلى الرئيسية</button>
+</section>
+
+<footer>Chin9iti Bot • لوحة الإدارة</footer>
+
+<script>
+const tg=window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+function openSection(name,icon){
+ document.getElementById('home').style.display='none';
+ document.getElementById('section').style.display='block';
+ document.getElementById('sectionTitle').textContent=icon+' '+name;
+}
+function goHome(){
+ document.getElementById('section').style.display='none';
+ document.getElementById('home').style.display='grid';
+}
+</script>
+</body>
+</html>
